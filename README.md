@@ -11,7 +11,8 @@ open-source libraries.
 
 | File or folder | Purpose |
 |---|---|
-| `download_bdg2.sh` | Downloads the BDG2 chilled-water, weather and metadata files (Miller et al., 2020b) from GitHub into `data/` |
+| `data/` | The BDG2 chilled-water, weather and metadata files (Miller et al., 2020b) used in the report, unchanged copies (CC BY-SA 4.0) |
+| `download_bdg2.sh` | Downloads the same BDG2 files from GitHub into `data/` (only needed if `data/` is missing) |
 | `make_shortlist.py` | Selects the 103 education and office buildings (Austin 60, Tempe 43; ≥95% hours present, <5% zeros) → `shortlist.csv` |
 | `common.py` | Shared data loading, calendar inputs, **the common test mask** and the metrics (CV(RMSE), NMBE, MAE, MASE), used by every method |
 | `run_historical_methods.py` | Historic methods (scikit-learn): change-point regression and the MacKay-style network committee, in the 1993 setting (weather + calendar) and the day-ahead setting (+ load 24 h and 168 h earlier); persistence baseline. `--drop-zeros` runs the sensitivity check |
@@ -39,7 +40,7 @@ Run these from this folder, in this order. Create the `out` and `out_dropzeros` 
 ```bash
 pip install -r requirements.txt
 mkdir -p out out_dropzeros                                   # on Windows: mkdir out  and  mkdir out_dropzeros
-bash download_bdg2.sh data                                   # ~100 MB of BDG2 files into data/
+bash download_bdg2.sh data                                   # optional: data/ is already in the repository
 python make_shortlist.py data shortlist.csv                  # the 103 buildings
 python run_historical_methods.py data shortlist.csv out      # ~15 min on 2 CPU cores -> out/scores_historic.csv
 python ard_all.py data shortlist.csv out/ard_relevance_1993.csv
@@ -77,9 +78,10 @@ shortened `shortlist.csv`. Paired tests need at least 5 buildings per site, so t
 
 ## What is and is not in the repository
 
-* `data/` is not included: `download_bdg2.sh` downloads it.
-* The large forecast files (`*.parquet`, `*.pkl.gz`) are not included: running the scripts recreates them.
-  `example_week.py` needs them, so run the steps above before redrawing Figure 6.
+* `data/` holds the BDG2 files used in the report, so every script runs without downloading anything;
+  `download_bdg2.sh` fetches the same files again if needed.
+* The forecast files of our run (`*.parquet` in `out/` and `notebooks/results/`, `test_predictions.pkl.gz`)
+  are included, so Figure 6 can be redrawn without rerunning the models.
 * Results of the two trained neural networks (MacKay-style network, N-HiTS) can vary slightly between
   computers and library versions; regression, persistence, ARD and Chronos results repeat exactly.
 
