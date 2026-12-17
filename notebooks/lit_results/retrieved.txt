@@ -1,0 +1,2 @@
+2026-12-16 12:54 UTC
+("cooling load" OR "chilled water" OR "cooling energy" OR "cooling demand") AND (predict OR prediction OR forecast OR forecasting) AND (building OR buildings OR campus OR office) AND ("regression" OR "neural network" OR "machine learning" OR "deep learning" OR "support vector" OR "transformer" OR "foundation model")

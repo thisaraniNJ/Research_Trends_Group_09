@@ -1,0 +1,12 @@
+numpy
+pandas
+pyarrow
+scipy
+matplotlib
+scikit-learn>=1.3
+joblib
+torch
+neuralforecast>=3.0
+# Chronos-2 / Chronos-3 (run on a GPU, e.g. Google Colab):
+chronos-forecasting>=3.0
+peft

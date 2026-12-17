@@ -1,0 +1,30 @@
+label,matched_title,year,citations,doi,openalex_id
+MacKay 1994,Robust bayesian inference in elliptical regression models,1993,86,https://doi.org/10.1016/0304-4076(93)90070-l,https://openalex.org/W2099918584
+"Yang, Rivard and Zmeureanu 2005",On-line building energy prediction using adaptive artificial neural networks,2005,386,https://doi.org/10.1016/j.enbuild.2005.02.005,https://openalex.org/W2111528621
+Li et al. 2009,Applying support vector machine to predict hourly cooling load in the building,2009,551,https://doi.org/10.1016/j.apenergy.2008.11.035,https://openalex.org/W2164709595
+Roldan-Blay et al. 2013,Upgrade of an artificial neural network prediction method for electrical consumption forecasting using an hourly temperature curve model,2013,82,https://doi.org/10.1016/j.enbuild.2012.12.009,https://openalex.org/W1976161617
+Vaghefi et al. 2014,Modeling and forecasting of cooling and electricity load demand,2014,130,https://doi.org/10.1016/j.apenergy.2014.09.004,https://openalex.org/W1995919245
+"Fan, Xiao and Zhao 2017",A short-term building cooling load prediction method using deep learning algorithms,2017,766,https://doi.org/10.1016/j.apenergy.2017.03.064,https://openalex.org/W2595984151
+"Xiao, Wang and Fan 2017",Mining Big Building Operational Data for Building Cooling Load Prediction and Energy Efficiency Improvement,2017,14,https://doi.org/10.1109/smartcomp.2017.7947023,https://openalex.org/W2624874445
+"Huang, Zuo and Sohn 2018",A Bayesian Network model for predicting cooling load of commercial buildings,2017,33,https://doi.org/10.1007/s12273-017-0382-z,https://openalex.org/W2729160391
+Wang et al. 2018,"A Practical Multi-Sensor Cooling Demand Estimation Approach Based on Visual, Indoor and Outdoor Information Sensing",2018,27,https://doi.org/10.3390/s18113591,https://openalex.org/W2898388350
+Bourdeau et al. 2019,Modeling and forecasting building energy consumption: A review of data-driven techniques,2019,954,https://doi.org/10.1016/j.scs.2019.101533,https://openalex.org/W2936343203
+Runge and Zmeureanu 2019,Forecasting Energy Use in Buildings Using Artificial Neural Networks: A Review,2019,327,https://doi.org/10.3390/en12173254,https://openalex.org/W2969326186
+Fan et al. 2019,Assessment of deep recurrent neural network-based strategies for short-term building energy predictions,2018,404,https://doi.org/10.1016/j.apenergy.2018.12.004,https://openalex.org/W2903925216
+"Wang, Hong and Piette 2020",Building thermal load prediction through shallow machine learning and deep learning,2020,595,https://doi.org/10.1016/j.apenergy.2020.114683,https://openalex.org/W3008571545
+Miller et al. 2020a,The ASHRAE Great Energy Predictor III competition: Overview and results,2020,173,https://doi.org/10.1080/23744731.2020.1795514,https://openalex.org/W3043193240
+Miller et al. 2020b,"The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition",2020,376,https://doi.org/10.1038/s41597-020-00712-x,https://openalex.org/W3033693292
+Fan et al. 2020,Statistical investigations of transfer learning-based methodology for short-term building energy predictions,2020,267,https://doi.org/10.1016/j.apenergy.2020.114499,https://openalex.org/W2999491213
+Oreshkin et al. 2020,N-BEATS: Neural basis expansion analysis for interpretable time series forecasting,2020,2522,https://doi.org/10.48550/arxiv.1905.10437,https://openalex.org/W2946709941
+Zhang et al. 2021,A review of machine learning in building load prediction,2021,810,https://doi.org/10.1016/j.apenergy.2021.116452,https://openalex.org/W3122220845
+Li et al. 2021,Attention-based interpretable neural network for building cooling load prediction,2021,259,https://doi.org/10.1016/j.apenergy.2021.117238,https://openalex.org/W3176033047
+Challu et al. 2023,NHITS: Neural Hierarchical Interpolation for Time Series Forecasting,2023,1198,https://doi.org/10.1609/aaai.v37i6.25854,https://openalex.org/W4382239356
+Li et al. 2023,A novel Transformer-based network forecasting method for building cooling loads,2023,95,https://doi.org/10.1016/j.enbuild.2023.113409,https://openalex.org/W4385336075
+Kondath et al. 2024,Enhancing Day-Ahead Cooling Load Prediction in Tropical Commercial Buildings Using Advanced Deep Learning Models: A Case Study in Singapore,2024,7,https://doi.org/10.3390/buildings14020397,https://openalex.org/W4391450355
+Ansari et al. 2024,Chronos: Learning the Language of Time Series,2024,2215,https://doi.org/10.48550/arxiv.2403.07815,https://openalex.org/W4392781393
+Ansari et al. 2025,Chronos-2 for Spacecraft Telemetry Forecasting,2026,0,https://doi.org/10.70314/is.2026.sikdd.104,https://openalex.org/W7240255412
+Park et al. 2025,Probabilistic forecasting for building energy systems using time-series foundation models,2025,50,https://doi.org/10.1016/j.enbuild.2025.116446,https://openalex.org/W4414396401
+Chen et al. 2026,Deployable knowledge–data hybrid models for day-ahead cooling load prediction under data scarcity: a case study and performance validation,2026,4,https://doi.org/10.1038/s41598-026-45325-3,https://openalex.org/W7140867243
+Ulfath et al. 2026,Efficacy of historical context and exogenous features on deep learning for cooling load forecasting in chilled water plants,2026,1,https://doi.org/10.1038/s41598-026-59706-1,https://openalex.org/W7166843138
+Kreusel et al. 2026,Covariates Are the Key to Accurate Probabilistic Building Energy Forecasting with Time Series Foundation Models,2026,9,https://doi.org/10.1145/3765611.3815507,https://openalex.org/W7165377962
+Mulayim et al. 2026,Can time-series foundation models perform building energy management tasks?,2026,11,https://doi.org/10.1017/dce.2026.10040,https://openalex.org/W7133241461
