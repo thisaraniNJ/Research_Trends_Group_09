@@ -32,11 +32,13 @@ open-source libraries.
 
 ## How to run
 
-Run these from this folder, in this order. Each script creates its output folder if it does not exist,
-and every step writes into the same `out` folder, which the later steps read.
+Run these from this folder, in this order. Create the `out` and `out_dropzeros` folders first
+(`run_historical_methods.py`, `ard_all.py`, `make_values.py` and `example_week.py` do not create them;
+`analyse_task5.py` creates `figs`). Every step writes into the same `out` folder, which the later steps read.
 
 ```bash
 pip install -r requirements.txt
+mkdir -p out out_dropzeros                                   # on Windows: mkdir out  and  mkdir out_dropzeros
 bash download_bdg2.sh data                                   # ~100 MB of BDG2 files into data/
 python make_shortlist.py data shortlist.csv                  # the 103 buildings
 python run_historical_methods.py data shortlist.csv out      # ~15 min on 2 CPU cores -> out/scores_historic.csv
