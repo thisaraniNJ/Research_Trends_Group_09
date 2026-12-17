@@ -1,0 +1,13 @@
+{
+ "screened": 144,
+ "relevant": 35,
+ "included_from_search": 4,
+ "included_other_methods": 28,
+ "included_total": 32,
+ "exclusion_reasons": {
+  "excluded: not building cooling-load prediction (comfort, urban climate, heating, energy use or other topic)": 32,
+  "excluded: design-stage or building-stock estimate, not operational load forecasting": 31,
+  "excluded: plant control, optimisation or storage, load prediction not studied": 24,
+  "excluded: homes only": 22
+ }
+}
