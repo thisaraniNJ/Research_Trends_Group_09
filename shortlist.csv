@@ -1,5 +1,5 @@
 building_id,site_id,location,primary_use,sub_use,floor_area_m2,year_built,hours_present_pct,zero_readings_pct,mean_hourly_chilled_water_kwh
-Bull_education_Annette,Bull,"Austin, Texas (USA)",Education,College Laboratory,6484.5,,99.8,2.4,1602.9
+Bull_education_Annette,Bull,"Austin, Texas (USA)",Education,College Laboratory,6484.5,,99.8,2.5,1602.9
 Bull_education_Antonia,Bull,"Austin, Texas (USA)",Education,College Classroom,37099.0,,99.7,2.0,3217.4
 Bull_education_Arthur,Bull,"Austin, Texas (USA)",Education,College Classroom,22083.2,,99.8,1.7,1312.7
 Bull_education_Barry,Bull,"Austin, Texas (USA)",Education,College Laboratory,18440.1,,99.7,2.7,3952.5
@@ -19,9 +19,9 @@ Bull_education_Gregory,Bull,"Austin, Texas (USA)",Education,College Classroom,17
 Bull_education_Hayley,Bull,"Austin, Texas (USA)",Education,College Classroom,17997.4,,99.8,1.6,1271.4
 Bull_education_Jae,Bull,"Austin, Texas (USA)",Education,College Laboratory,16463.9,,99.8,1.8,2786.1
 Bull_education_Joseph,Bull,"Austin, Texas (USA)",Education,College Classroom,15519.9,,99.8,1.9,1331.0
-Bull_education_Juan,Bull,"Austin, Texas (USA)",Education,College Classroom,26212.8,,99.8,1.6,2478.1
+Bull_education_Juan,Bull,"Austin, Texas (USA)",Education,College Classroom,26212.8,,99.8,1.7,2478.1
 Bull_education_Kendra,Bull,"Austin, Texas (USA)",Education,College Classroom,16640.3,,99.0,2.0,3901.5
-Bull_education_Krista,Bull,"Austin, Texas (USA)",Education,College Laboratory,22263.1,,99.8,3.4,2285.6
+Bull_education_Krista,Bull,"Austin, Texas (USA)",Education,College Laboratory,22263.1,,99.8,3.5,2285.6
 Bull_education_Kristal,Bull,"Austin, Texas (USA)",Education,College Laboratory,18853.5,,99.8,1.6,3683.5
 Bull_education_Lenny,Bull,"Austin, Texas (USA)",Education,College Classroom,4294.9,,99.8,1.6,308.4
 Bull_education_Linnie,Bull,"Austin, Texas (USA)",Education,Student Union,14307.0,,99.8,1.6,1839.3
@@ -52,15 +52,15 @@ Bull_education_Venita,Bull,"Austin, Texas (USA)",Education,College Laboratory,48
 Bull_office_Anne,Bull,"Austin, Texas (USA)",Office,Office,1499.0,,98.2,0.0,320.4
 Bull_office_Chantel,Bull,"Austin, Texas (USA)",Office,Office,9654.9,,99.8,1.6,1167.2
 Bull_office_Debbie,Bull,"Austin, Texas (USA)",Office,Office,4782.9,,99.8,1.6,473.5
-Bull_office_Lilla,Bull,"Austin, Texas (USA)",Office,Office,16890.2,,99.8,1.4,1932.2
-Bull_office_Mai,Bull,"Austin, Texas (USA)",Office,office,792.0,,97.5,1.8,73.7
+Bull_office_Lilla,Bull,"Austin, Texas (USA)",Office,Office,16890.2,,99.8,1.5,1932.2
+Bull_office_Mai,Bull,"Austin, Texas (USA)",Office,office,792.0,,97.5,1.9,73.7
 Bull_office_Myron,Bull,"Austin, Texas (USA)",Office,Office,5583.1,,99.8,1.6,764.7
 Bull_office_Rob,Bull,"Austin, Texas (USA)",Office,Office,30885.3,,98.6,2.0,2443.1
 Bull_office_Sally,Bull,"Austin, Texas (USA)",Office,Office,7705.3,,99.6,2.4,504.0
-Bull_office_Trevor,Bull,"Austin, Texas (USA)",Office,Office,3546.4,,99.8,1.4,392.3
+Bull_office_Trevor,Bull,"Austin, Texas (USA)",Office,Office,3546.4,,99.8,1.5,392.3
 Bull_office_Yvonne,Bull,"Austin, Texas (USA)",Office,Office,18019.5,,99.3,2.6,1283.9
 Fox_education_Andre,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,17044.0,2005.0,100.0,0.0,3211.6
-Fox_education_Burton,Fox,"Tempe, Arizona (USA)",Education,College Classroom,7028.1,,98.0,1.6,711.9
+Fox_education_Burton,Fox,"Tempe, Arizona (USA)",Education,College Classroom,7028.1,,98.0,1.7,711.9
 Fox_education_Carleen,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,6635.2,,99.9,2.0,495.2
 Fox_education_Claude,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,17957.6,2006.0,99.9,0.1,7027.9
 Fox_education_Dominique,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,8930.2,1959.0,100.0,0.1,1997.1
@@ -70,11 +70,11 @@ Fox_education_Elizabeth,Fox,"Tempe, Arizona (USA)",Education,Student Union,25295
 Fox_education_Elvira,Fox,"Tempe, Arizona (USA)",Education,Student Union,13826.7,2014.0,100.0,0.5,679.4
 Fox_education_Gloria,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,14087.5,1983.0,98.0,0.0,2350.6
 Fox_education_Jaclyn,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,6619.2,2004.0,99.9,0.0,1431.9
-Fox_education_John,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,4587.9,1967.0,99.2,2.3,105.8
-Fox_education_Kendrick,Fox,"Tempe, Arizona (USA)",Education,Auditorium,1052.5,,98.0,2.8,56.9
+Fox_education_John,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,4587.9,1967.0,99.2,2.4,105.8
+Fox_education_Kendrick,Fox,"Tempe, Arizona (USA)",Education,Auditorium,1052.5,,98.0,2.9,56.9
 Fox_education_Leona,Fox,"Tempe, Arizona (USA)",Education,College Classroom,26286.5,2003.0,100.0,0.0,1823.4
 Fox_education_Leota,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,12311.3,1992.0,99.9,0.2,789.6
-Fox_education_Lesley,Fox,"Tempe, Arizona (USA)",Education,Primary/Secondary Classroom,1555.6,,98.0,0.3,68.2
+Fox_education_Lesley,Fox,"Tempe, Arizona (USA)",Education,Primary/Secondary Classroom,1555.6,,98.0,0.4,68.2
 Fox_education_Lilly,Fox,"Tempe, Arizona (USA)",Education,College Laboratory,12236.3,1991.0,99.3,0.5,1073.4
 Fox_education_Long,Fox,"Tempe, Arizona (USA)",Education,College Classroom,12733.7,1964.0,99.8,3.6,1019.4
 Fox_education_Louie,Fox,"Tempe, Arizona (USA)",Education,College Classroom,16645.2,1971.0,100.0,0.0,2452.0
@@ -98,7 +98,7 @@ Fox_office_Berniece,Fox,"Tempe, Arizona (USA)",Office,Office,2173.2,,100.0,0.7,1
 Fox_office_Carson,Fox,"Tempe, Arizona (USA)",Office,Office,6891.5,1930.0,100.0,0.0,464.5
 Fox_office_Demetrius,Fox,"Tempe, Arizona (USA)",Office,Office,14463.3,,98.1,0.2,659.5
 Fox_office_Israel,Fox,"Tempe, Arizona (USA)",Office,Office,11282.1,1983.0,99.4,4.3,664.6
-Fox_office_Rowena,Fox,"Tempe, Arizona (USA)",Office,Office,3132.0,1956.0,98.0,0.6,64.1
+Fox_office_Rowena,Fox,"Tempe, Arizona (USA)",Office,Office,3132.0,1956.0,98.0,0.7,64.1
 Fox_office_Sheila,Fox,"Tempe, Arizona (USA)",Office,Office,901.4,1940.0,100.0,1.1,114.2
 Fox_office_Yong,Fox,"Tempe, Arizona (USA)",Office,Office,15232.3,2004.0,100.0,1.2,901.5
 Fox_office_Zachary,Fox,"Tempe, Arizona (USA)",Office,Office,13038.5,,98.6,0.7,842.4
