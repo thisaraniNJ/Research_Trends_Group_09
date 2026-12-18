@@ -1,5 +1,5 @@
 #!/bin/bash
-# Download the BDG2 files used in Task 5 (Miller et al., 2020b; CC BY-SA 4.0) into the folder given as $1
+# Downloading the BDG2 files from the Building Data Genome Project 2 repository
 set -e
 DIR=${1:-data}; mkdir -p "$DIR"
 BASE=https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/master/data
