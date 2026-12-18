@@ -30,9 +30,10 @@ logging.getLogger("pytorch_lightning").setLevel(logging.ERROR)
 logging.getLogger("lightning.pytorch").setLevel(logging.ERROR)
 torch.set_num_threads(2)
 
-H, LOOKBACK, VAL = 24, 7 * 24, 61 * 24          # day ahead, 7-day look-back, Nov-Dec 2016
+H, LOOKBACK, VAL = 24, 7 * 24, 61 * 24          # day ahead with a 7-day look-back, Nov-Dec 2016
 
-
+# The N-HiTS model is configured with a lookback of 7 days (168 hours) and a forecast horizon of 24 hours. 
+# The validation size is set to 61 days (1464 hours), the last two months of 2016 for early stopping during training.
 def make_model(exog, seed):
     return NHITS(h=H, input_size=LOOKBACK, futr_exog_list=exog,
                  n_pool_kernel_size=[8, 4, 1], n_freq_downsample=[24, 12, 1],
@@ -43,7 +44,7 @@ def make_model(exog, seed):
 
 
 def rolling_2017(df, exog, seed):
-    """Train once on 2016, then forecast every day of 2017 (365 windows, no refit)."""
+    # Train once on 2016, then forecast every day of 2017 (365 windows, no refit).
     nf = NeuralForecast(models=[make_model(exog, seed)], freq="h")
     t0 = time.time()
     cv = nf.cross_validation(df=df[["unique_id", "ds", "y"] + exog], n_windows=365, step_size=H,
@@ -52,7 +53,7 @@ def rolling_2017(df, exog, seed):
 
 
 def transfer_2017(df_train, df_target, exog, seed):
-    """Train on one site's 2016 data, then forecast the other site's 2017 days."""
+    # Train on one site's 2016 data, then forecast the other site's 2017 days.
     nf = NeuralForecast(models=[make_model(exog, seed)], freq="h")
     t0 = time.time()
     nf.fit(df=df_train[df_train.ds.dt.year == 2016][["unique_id", "ds", "y"] + exog], val_size=VAL)
@@ -66,6 +67,7 @@ def transfer_2017(df_train, df_target, exog, seed):
     return pd.concat(out, ignore_index=True), fit_s
 
 
+# Main function to run the N-HiTS forecasting process based on the specified setting.
 def main():
     data_dir, shortlist_csv, out_dir, setting = sys.argv[1:5]
     seed = int(sys.argv[5]) if len(sys.argv) > 5 else 1
