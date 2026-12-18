@@ -26,7 +26,7 @@ open-source libraries.
 | `notebooks/results/` | Chronos-2 and Chronos-3 score, forecast and timing files from that notebook run |
 | `notebooks/Literature_Metrics_Colab.ipynb`, `notebooks/lit_metrics.py` | Not part of Task 5: OpenAlex review counts, trend data and h-indices used in Sections 3 to 5 of the report |
 | `notebooks/screen_titles.py`, `notebooks/screening_log.csv` | Title screening for the PRISMA review: the script picks the 144 records to screen, joins the decisions recorded in the log, checks them and counts the Figure 1 numbers |
-| `notebooks/lit_results/` | OpenAlex results (retrieved 16 December 2026), `screening_decisions.csv` and `screening_counts.json` |
+| `notebooks/lit_results/` | OpenAlex results, `screening_decisions.csv` and `screening_counts.json` |
 | `out/` | **The results behind the report**: scores per building for every method, `summary_task5.csv` (Table 6), `paired_task5.csv` (paired tests), run times, `values.json` |
 | `out_dropzeros/` | Sensitivity check quoted with Figure 6: the historic methods trained without the zero readings |
 | `figs/` | Figures 5 and 6 of the report |
