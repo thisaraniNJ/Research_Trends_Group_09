@@ -39,18 +39,17 @@ Run these from this folder, in this order. Create the `out` and `out_dropzeros` 
 
 ```bash
 pip install -r requirements.txt
-mkdir -p out out_dropzeros                                   # on Windows: mkdir out  and  mkdir out_dropzeros
-bash download_bdg2.sh data                                   # optional: data/ is already in the repository
+mkdir -p out out_dropzeros                                   # on Windows: mkdir out  and  mkdir  out_dropzeros
+bash download_bdg2.sh data                                   # optional: data folder is already in the repository
 python make_shortlist.py data shortlist.csv                  # the 103 buildings
-python run_historical_methods.py data shortlist.csv out      # ~15 min on 2 CPU cores -> out/scores_historic.csv
+python run_historical_methods.py data shortlist.csv out      # takes ~15 min on 2 CPU cores = out/scores_historic.csv
 python ard_all.py data shortlist.csv out/ard_relevance_1993.csv
-python run_nhits.py data shortlist.csv out inputs            # ~15 min -> out/scores_nhits_inputs_seed1.csv
-python run_nhits.py data shortlist.csv out noinputs          # ~7 min
-python run_nhits.py data shortlist.csv out transfer          # ~10 min (train on Austin, test on Tempe)
-# Chronos-2 and Chronos-3: run notebooks/Chronos2_BDG2_Colab.ipynb (about 70 min for Chronos-2 on a Colab T4 GPU),
-# then copy its result files (notebooks/results/) into out/
+python run_nhits.py data shortlist.csv out inputs            # takes ~15 min = out/scores_nhits_inputs_seed1.csv
+python run_nhits.py data shortlist.csv out noinputs          # takes ~7 min
+python run_nhits.py data shortlist.csv out transfer          # takes ~10 min (trains on Austin and tests on Tempe)
+# Chronos-2 and Chronos-3: run notebooks/Chronos2_BDG2_Colab.ipynb (takes about 70 min for Chronos-2 on a Colab T4 GPU) and then copy its result files (notebooks/results/) into out/
 python analyse_task5.py out figs                             # summary tables + figs/fig5_task5_results.png
-python make_values.py out out/values.json                    # the numbers quoted in the report
+python make_values.py out out/values.json                    # the numbers that are in the report
 python example_week.py out out figs/fig6_example_week.png Bull_office_Lilla   # Figure 6
 python run_historical_methods.py data shortlist.csv out_dropzeros --drop-zeros   # sensitivity check (zero readings left out)
 ```
@@ -58,10 +57,10 @@ python run_historical_methods.py data shortlist.csv out_dropzeros --drop-zeros  
 Literature review (not part of Task 5):
 
 ```bash
-pip install requests           # used by lit_metrics.py only
+pip install requests           # this is used by lit_metrics.py only
 cd notebooks
-python lit_metrics.py          # or run Literature_Metrics_Colab.ipynb; needs internet access -> lit_results/
-python screen_titles.py        # title screening counts for Figure 1 -> lit_results/screening_decisions.csv
+python lit_metrics.py          # or run Literature_Metrics_Colab.ipynb; it needs internet access = lit_results/
+python screen_titles.py        # title screening counts for Figure 1 = lit_results/screening_decisions.csv
 ```
 
 To try everything quickly first, add a number after `out` in the historic step (for example
