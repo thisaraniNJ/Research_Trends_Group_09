@@ -1,12 +1,12 @@
-"""Literature metrics from OpenAlex (free, no API key) for the CM4604 final report.
+"""Pulls literature numbers from OpenAlex (free, no API key) for the CM4604 final report.
 
-Produces, in the folder lit_results/:
-  prisma_counts.csv          records found by the review's search string, and how many have a free full text
-  pubs_per_year_by_method.csv building cooling-load papers per year for each method family (trend chart)
-  top_records.csv            the 300 most-cited and 100 most recent matching records, for title screening
-  paper_citations.csv        citation counts of the papers the report cites (matched by title)
-  contributor_stats.csv      h-index and citations of the significant contributors (Task 4)
-Run: python lit_metrics.py      (needs internet access; takes 1-3 minutes)
+Everything ends up in lit_results/:
+  prisma_counts.csv           how many records the review's search string finds, and how many are free to read
+  pubs_per_year_by_method.csv cooling-load papers per year for each method family (for the trend chart)
+  top_records.csv             the 300 most-cited and 100 newest matches, so we can screen titles by hand
+  paper_citations.csv         citation counts for the papers our report cites (matched by title)
+  contributor_stats.csv       h-index and citations for the key contributors (Task 4)
+Run: python lit_metrics.py   (needs internet, takes 1-3 minutes)
 """
 import os
 import time
@@ -18,6 +18,7 @@ API = "https://api.openalex.org"
 OUT = "lit_results"
 YEARS = "1984-2026"
 
+# The search string is built from four blocks that all have to match (load, task, building, method)
 LOAD = '("cooling load" OR "chilled water" OR "cooling energy" OR "cooling demand")'
 TASK = "(predict OR prediction OR forecast OR forecasting)"
 BUILDING = "(building OR buildings OR campus OR office)"
@@ -25,6 +26,8 @@ METHOD = ('("regression" OR "neural network" OR "machine learning" OR "deep lear
           'OR "transformer" OR "foundation model")')
 SEARCH = f"{LOAD} AND {TASK} AND {BUILDING} AND {METHOD}"
 
+# Method families for the trend chart. These swap in for the METHOD block above, so each one is
+# searched on its own (a paper can land in more than one family).
 FAMILIES = {
     "Regression and time-series statistics": '("linear regression" OR "multiple regression" OR ARIMA OR "change-point")',
     "Shallow neural networks": '("neural network" OR "back-propagation" OR "multilayer perceptron")',
@@ -36,7 +39,8 @@ FAMILIES = {
     "Transfer learning and pretrained models": '("transfer learning" OR "foundation model" OR pretrained OR "zero-shot")',
 }
 
-# papers cited in the report: (short label, title words, year)
+# Papers cited in the report: (short label, title, year). The year is only used to narrow the title
+# search to +/- 1 year, so it's the OpenAlex year, not always the one in the citation (N-BEATS is 2019 there).
 PAPERS = [
     ("MacKay 1994", "Bayesian nonlinear modeling for the prediction competition", 1994),
     ("Yang, Rivard and Zmeureanu 2005", "Building energy prediction with adaptive artificial neural networks", 2005),
@@ -69,7 +73,8 @@ PAPERS = [
     ("Mulayim et al. 2026", "Can time-series foundation models perform building energy management tasks", 2026),
 ]
 
-# significant contributors: (name as listed on the paper, label of the paper used to identify them)
+# Key contributors: (surname to look for, label of the paper we find them on). We look the person up
+# through that paper's author list, which avoids mixing them up with others who share the surname.
 CONTRIBUTORS = [
     ("MacKay", "MacKay 1994"),
     ("Zmeureanu", "Runge and Zmeureanu 2019"),
@@ -93,6 +98,8 @@ CONTRIBUTORS = [
 
 
 def get(path, **params):
+    # GET with a few retries, waiting a bit longer each time. Returns None if it never works,
+    # so callers use `or {}` and the script carries on instead of crashing halfway through.
     for attempt in range(4):
         try:
             r = requests.get(f"{API}/{path}", params=params, timeout=60)
@@ -106,6 +113,7 @@ def get(path, **params):
 
 
 def count(filter_):
+    # we only want the total, so ask for one result per page and read meta.count
     j = get("works", filter=filter_, **{"per-page": 1})
     return j["meta"]["count"] if j else None
 
@@ -114,7 +122,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     base = f"title_and_abstract.search:{SEARCH},publication_year:{YEARS}"
 
-    # 1. PRISMA identification counts
+    # 1. PRISMA identification counts: each row adds one more filter, so the numbers shrink step by step
     rows = [("All records matching the search string, 1984-2026", count(base)),
             ("... journal and conference articles and reviews", count(base + ",type:article|review")),
             ("... of those, in English", count(base + ",type:article|review,language:en")),
@@ -123,36 +131,40 @@ def main():
     pd.DataFrame(rows, columns=["stage", "records"]).to_csv(f"{OUT}/prisma_counts.csv", index=False)
     print(pd.DataFrame(rows, columns=["stage", "records"]).to_string(index=False))
 
-    # 2. papers per year for each method family
+    # 2. papers per year for each method family (group_by gives the yearly counts in one call)
     trend = []
     for fam, terms in FAMILIES.items():
         q = f"{LOAD} AND {TASK} AND {BUILDING} AND {terms}"
         j = get("works", filter=f"title_and_abstract.search:{q},publication_year:{YEARS}", group_by="publication_year")
         for g in (j or {}).get("group_by", []):
             trend.append((fam, int(g["key"]), g["count"]))
-        time.sleep(0.5)
+        time.sleep(0.5)  # small pause to be polite to the API
     pd.DataFrame(trend, columns=["family", "year", "papers"]).sort_values(["family", "year"]).to_csv(
         f"{OUT}/pubs_per_year_by_method.csv", index=False)
     print("trend rows:", len(trend))
 
-    # 3. records for title screening: most cited and most recent
-    keep = "id,doi,display_name,publication_year,cited_by_count,type,open_access,primary_location"
+    # 3. records for title screening: 2 pages of 150 most cited + 1 page of 100 newest = 400 rows.
+    # `keep` limits the response to the fields we actually use, which keeps it small and fast.
+    keep ="id,doi,display_name,publication_year,cited_by_count,type,open_access,primary_location"
     recs = []
     for sort, pages in (("cited_by_count:desc", 2), ("publication_date:desc", 1)):
         for page in range(1, pages + 1):
             per_page = 150 if sort.startswith("cited") else 100
             j = get("works", filter=base, sort=sort, page=page, select=keep, **{"per-page": per_page})
             for w in (j or {}).get("results", []):
+                # venue name, some records have no location or source so guard each step
                 src = ((w.get("primary_location") or {}).get("source") or {}).get("display_name")
                 recs.append(dict(list=sort.split(":")[0], openalex_id=w["id"], doi=w.get("doi"),
                                  title=w.get("display_name"), year=w.get("publication_year"),
                                  citations=w.get("cited_by_count"), type=w.get("type"), venue=src,
                                  free_full_text=(w.get("open_access") or {}).get("is_oa"),
                                  oa_url=(w.get("open_access") or {}).get("oa_url")))
+    # a paper can be both highly cited and recent, so drop the repeats
     pd.DataFrame(recs).drop_duplicates("openalex_id").to_csv(f"{OUT}/top_records.csv", index=False)
     print("screening records:", len(recs))
 
-    # 4. citations of the cited papers, matched by title search
+    # 4. citation counts for the papers we cite. We search by title and take the top hit, so
+    # check matched_title in the CSV by eye, a wrong match would give a wrong count.
     cites, works = [], {}
     for label, title, year in PAPERS:
         j = get("works", search=title.replace(",", " "), filter=f"publication_year:{year - 1}-{year + 1}",
@@ -162,14 +174,15 @@ def main():
             cites.append(dict(label=label, matched_title=None))
             continue
         w = res[0]
-        works[label] = w
+        works[label] = w  # keep it, step 5 needs the author list
         cites.append(dict(label=label, matched_title=w.get("display_name"), year=w.get("publication_year"),
                           citations=w.get("cited_by_count"), doi=w.get("doi"), openalex_id=w["id"]))
         time.sleep(0.2)
     pd.DataFrame(cites).to_csv(f"{OUT}/paper_citations.csv", index=False)
     print(pd.DataFrame(cites)[["label", "citations"]].to_string(index=False))
 
-    # 5. contributors: take the author id from the authorship of their key paper
+    # 5. contributors: find the person in the author list of their key paper, then use their
+    # OpenAlex author id to fetch h-index, citations and institution
     stats = []
     for name, label in CONTRIBUTORS:
         w = works.get(label)
@@ -178,7 +191,7 @@ def main():
             if name.lower() in (a.get("author") or {}).get("display_name", "").lower():
                 match = a
                 break
-        if not match:
+        if not match:  # paper wasn't found in step 4, or the surname isn't in its author list
             stats.append(dict(name=name, paper=label, author=None))
             continue
         aid = match["author"]["id"].split("/")[-1]
@@ -192,6 +205,7 @@ def main():
         time.sleep(0.2)
     pd.DataFrame(stats).to_csv(f"{OUT}/contributor_stats.csv", index=False)
     print(pd.DataFrame(stats)[["name", "author", "h_index", "citations"]].to_string(index=False))
+    # note when we pulled the data and the exact search string, since OpenAlex counts change over time
     with open(f"{OUT}/retrieved.txt", "w") as f:
         f.write(time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()) + "\n" + SEARCH + "\n")
 
