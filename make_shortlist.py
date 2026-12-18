@@ -1,6 +1,4 @@
-"""Select the Task 5 buildings from BDG2: education and office buildings at the two hot sites
-(Bull: Austin, Texas; Fox: Tempe, Arizona) with >= 95% of hourly chilled-water readings present
-and < 5% zero readings over 2016-2017. Usage: python make_shortlist.py <bdg2_dir> <out_csv>"""
+"""Shortlist buildings with good chilled water data for forecasting."""
 import sys
 
 import pandas as pd
