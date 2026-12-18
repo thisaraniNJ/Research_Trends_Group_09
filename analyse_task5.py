@@ -1,6 +1,4 @@
-"""Combine the Task 5 scores of all methods, compare them on the same buildings and draw the figures.
-
-Usage: python analyse_task5.py <out_dir> <fig_dir>
+"""Combine the scores of all methods, compare them on the same buildings and draw the figures.
 """
 import glob
 import os
