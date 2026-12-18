@@ -1,5 +1,4 @@
-"""Collect the Task 5 numbers the report quotes into one JSON file (so text and tables match the results).
-Usage: python make_values.py <out_dir> <json_path>"""
+"""Collect the numbers the report quotes into one JSON file (so text and tables match the results)."""
 import glob
 import json
 import sys
