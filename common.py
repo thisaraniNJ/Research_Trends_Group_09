@@ -1,8 +1,8 @@
-"""Shared data loading, test mask and metrics for the Task 5 implementations.
+"""Shared data loading, test mask and metrics for the implementations.
 
 All three methods (historic neural network, N-HiTS, Chronos-2) are scored on exactly the same
-hours: every 2017 hour of the 103 shortlisted BDG2 buildings at which the load is observed, the
-load 24 h and 168 h earlier is observed, and the site weather is available.
+hours. Every 2017 hour of the 103 shortlisted BDG2 buildings at which the load is observed, the
+load 24h and 168h earlier is observed and the site weather is available.
 """
 import numpy as np
 import pandas as pd
@@ -49,7 +49,7 @@ CALENDAR = ["day_cos", "day_sin", "week_cos", "week_sin", "year_cos", "year_sin"
 
 def long_frame(cw, weather, short):
     """Long table (unique_id, ds, y, inputs) for the neural forecasters. Gaps in the load are
-    filled by interpolation so the input windows are complete; y_obs keeps the original values
+    filled by interpolation so the input windows are complete. y_obs keeps the original values
     and only observed hours are scored."""
     cal = calendar_features(cw.index)
     parts = []
