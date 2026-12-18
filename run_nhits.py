@@ -1,14 +1,14 @@
-"""Very recent method: N-HiTS (Challu et al., 2023) with the NeuralForecast library, as used for
+"""This is the very recent method: N-HiTS (Challu et al., 2023) with the NeuralForecast library, as used for
 day-ahead chilled-water cooling load by Ulfath et al. (2026).
 
 One global N-HiTS model is trained on all 103 buildings' 2016 data (the last two months of 2016
 for early stopping). It then forecasts each 2017 day hour by hour from the previous 7 days of
-load, issued at 23:00 the day before, with no retraining. With "inputs", the actual weather
+load which was issued at 23:00 the day before, with no retraining. With "inputs", the actual weather
 stands in for a perfect weather forecast, as for the historic methods.
 
 Usage: python run_nhits.py <bdg2_dir> <shortlist_csv> <out_dir> <setting> [seed]
   setting: inputs    weather and calendar inputs known in advance
-           noinputs  the load history alone
+           noinputs  only the load history 
            transfer  inputs, trained on Austin (Bull) only and tested on Tempe (Fox)
 """
 import os
